@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App World · Celestial Cosmic Dynamics</title>
+<meta name="description" content="Every app from Celestial Cosmic Dynamics, all in one little universe. New planets appear as new apps are made.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --space:#0B0F2E; --ink:#E8ECFF; --muted:#9BA5DB; --accent:#FF7A4D; --line:#2C3670; --card:#141A45;
+  --head:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;
+  --body:'Instrument Sans','Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--space);scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:radial-gradient(ellipse at 50% 30%,#1B2366 0%,var(--space) 60%);min-height:100vh;line-height:1.6;font-size:1.05rem;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 1.5rem}
+header{padding:1.5rem 0;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.mark{font-family:var(--head);font-weight:700;font-size:1.05rem;text-decoration:none}
+.back{white-space:nowrap;display:inline-flex;align-items:center;gap:.4rem;padding:.6rem 1.1rem;border-radius:999px;box-shadow:inset 0 0 0 2px var(--ink);text-decoration:none;font-weight:500;font-size:.95rem}
+.back:hover{background:var(--accent);color:#fff;box-shadow:none}
+.intro{text-align:center;padding:2rem 0 0}
+h1{font-family:var(--head);font-weight:700;font-size:clamp(2.6rem,7vw,4.6rem);line-height:1;letter-spacing:-.02em}
+.lede{margin:1.2rem auto 0;max-width:34rem;color:var(--muted);font-size:1.15rem}
+
+/* The little universe */
+.universe{container-type:inline-size;position:relative;width:min(100%,620px);aspect-ratio:1;margin:1.5rem auto 0}
+.ring{position:absolute;left:50%;top:50%;border:1.5px dashed var(--line);border-radius:50%;transform:translate(-50%,-50%)}
+.sun{position:absolute;left:50%;top:50%;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF4B0,#FFD21F 55%,#FF9F1C);box-shadow:0 0 40px 10px rgba(255,210,31,.35);display:grid;place-items:center;font-family:var(--head);font-weight:700;color:#5A3A00;font-size:clamp(.7rem,2.4vw,1rem)}
+.orbit{position:absolute;left:50%;top:50%;width:0;height:0;animation:turn var(--dur) linear infinite;animation-delay:var(--delay)}
+.universe:hover .orbit,.universe:focus-within .orbit{animation-play-state:paused}
+.planet{position:absolute;left:var(--r);top:0;width:var(--size);aspect-ratio:1;transform:translate(-50%,-50%);animation:counter var(--dur) linear infinite;animation-delay:var(--delay);border-radius:50%;text-decoration:none;display:block}
+.universe:hover .planet,.universe:focus-within .planet{animation-play-state:paused}
+.planet .body{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--color);box-shadow:0 0 0 4px var(--space),0 0 24px 4px color-mix(in srgb,var(--color) 55%,transparent);transition:transform .2s}
+.planet img{width:100%;height:100%;object-fit:cover;display:block}
+.planet:hover .body,.planet:focus-visible .body{transform:scale(1.15)}
+.planet .tag{position:absolute;left:50%;top:calc(100% + .45rem);transform:translateX(-50%);white-space:nowrap;font-family:var(--head);font-weight:500;font-size:.85rem;background:var(--card);border:1px solid var(--line);padding:.1rem .6rem;border-radius:999px}
+.planet.mystery .body{background:transparent;border:2px dashed var(--muted);box-shadow:none;display:grid;place-items:center;color:var(--muted);font-family:var(--head);font-size:1.4rem}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes counter{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(-360deg)}}
+@media (prefers-reduced-motion:reduce){.orbit,.planet{animation:none}}
+
+/* The list of apps */
+section{padding:3.5rem 0;margin-top:2rem;border-top:1px solid var(--line)}
+h2{font-family:var(--head);font-size:clamp(1.6rem,3.5vw,2.2rem);line-height:1.15;margin-bottom:1.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.25rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.4rem;display:flex;flex-direction:column;gap:.8rem;scroll-margin-top:2rem}
+.card:target{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent)}
+.card .top{display:flex;align-items:center;gap:.9rem}
+.card .icon{width:56px;height:56px;flex:none;border-radius:14px;overflow:hidden;background:var(--color)}
+.card .icon img{width:100%;height:100%;object-fit:cover;display:block}
+.card h3{font-family:var(--head);font-size:1.3rem;font-weight:500;line-height:1.2}
+.status{display:inline-block;font-size:.8rem;font-weight:500;padding:.1rem .6rem;border-radius:999px;margin-top:.2rem}
+.status.live{background:#2EAD4B;color:#fff}
+.status.soon{background:#FFD21F;color:#3D2A00}
+.status.building{background:#5B4BDB;color:#fff}
+.card p{color:var(--muted);font-size:.98rem}
+.card .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5rem}
+.card .links a{font-size:.9rem;font-weight:500;text-decoration:none;padding:.4rem .9rem;border-radius:999px;box-shadow:inset 0 0 0 2px var(--line)}
+.card .links a:hover{background:var(--accent);color:#fff;box-shadow:none}
+.card.mystery{border-style:dashed;background:transparent;justify-content:center;text-align:center;color:var(--muted)}
+footer{position:relative;z-index:1;padding:2.5rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+</style>
+</head>
+<body>
+<canvas class="stars" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header>
+    <a class="mark" href="/">Celestial Cosmic Dynamics</a>
+    <a class="back" href="/">&larr; Back to home</a>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1>App World</h1>
+      <p class="lede">Every app we make becomes a new planet here. Tap one to visit it. Watch this sky: it keeps growing.</p>
+    </div>
+    <div class="universe" id="universe" aria-label="Apps shown as planets orbiting a star"></div>
+
+    <section id="apps">
+      <h2>All the planets</h2>
+      <div class="grid" id="grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Celestial Cosmic Dynamics &middot; <a href="/">Home</a></span>
+    <span>support@celestialcosmicdynamics.com</span>
+  </footer>
+</div>
+
+<script>
+/* ===================================================================
+   ADD A NEW APP HERE. Copy one block, change the words, and save.
+   show:    true to put it in the sky, false to keep it hidden for now
+   status:  "live", "soon" or "building"
+   icon:    an image in this folder (optional; the color is used if empty)
+   links:   any buttons you want on its card
+   =================================================================== */
+const APPS = [
+  {
+    show: true,
+    name: "Gomi Sort",
+    status: "soon",
+    color: "#2EAD4B",
+    icon: "gomi-sort.webp",
+    blurb: "Learn Japanese trash sorting with real city rules, cute mascots and kana words.",
+    links: [
+      { label: "Privacy and support", url: "/gomi-sort/" }
+    ]
+  },
+  {
+    show: false,
+    name: "Katakana Hunt",
+    status: "building",
+    color: "#E6199B",
+    icon: "",
+    blurb: "Find and read katakana words hidden all around you.",
+    links: []
+  },
+  {
+    show: false,
+    name: "Poko Poko Station",
+    status: "building",
+    color: "#2196F3",
+    icon: "",
+    blurb: "A new world still being designed.",
+    links: []
+  }
+];
+/* ================================================================ */
+
+const STATUS = { live: "Out now", soon: "Coming soon", building: "In the workshop" };
+const apps = APPS.filter(a => a.show);
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+/* Sky: each app gets its own orbit, plus one dashed "next app" planet */
+const uni = document.getElementById("universe");
+const bodies = [...apps, { mystery: true, name: "Next app", color: "transparent" }];
+const n = bodies.length;
+bodies.forEach((a, i) => {
+  const r = 22 + (i + 1) * (26 / n);           // orbit radius, % of the universe
+  const ring = document.createElement("div");
+  ring.className = "ring";
+  ring.style.width = ring.style.height = (r * 2) + "%";
+  uni.appendChild(ring);
+
+  const dur = 40 + i * 25;
+  const orbit = document.createElement("div");
+  orbit.className = "orbit";
+  orbit.style.setProperty("--dur", dur + "s");
+  orbit.style.setProperty("--delay", (-dur * ((i * 0.37) % 1)) + "s");
+  const size = a.mystery ? 9 : 14 - Math.min(i, 4);
+  const href = a.mystery ? "#next" : "#" + slug(a.name);
+  orbit.innerHTML =
+    `<a class="planet${a.mystery ? " mystery" : ""}" href="${href}" style="--r:${r}cqw;--size:${size}cqw;--color:${esc(a.color)};--dur:${dur}s;--delay:${-dur * ((i * 0.37) % 1)}s">` +
+      `<span class="body">${a.mystery ? "?" : a.icon ? `<img src="${esc(a.icon)}" alt="">` : ""}</span>` +
+      `<span class="tag">${esc(a.name)}</span></a>`;
+  uni.appendChild(orbit);
+});
+const sun = document.createElement("div");
+sun.className = "sun";
+sun.textContent = "CCD";
+uni.appendChild(sun);
+
+/* Cards */
+const grid = document.getElementById("grid");
+grid.innerHTML = apps.map(a => `
+  <article class="card" id="${slug(a.name)}" style="--color:${esc(a.color)}">
+    <div class="top">
+      <div class="icon">${a.icon ? `<img src="${esc(a.icon)}" alt="">` : ""}</div>
+      <div><h3>${esc(a.name)}</h3><span class="status ${esc(a.status)}">${STATUS[a.status] || ""}</span></div>
+    </div>
+    <p>${esc(a.blurb)}</p>
+    ${a.links.length ? `<div class="links">${a.links.map(l => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join("")}</div>` : ""}
+  </article>`).join("") + `
+  <article class="card mystery" id="next">
+    <h3>Next planet forming&hellip;</h3>
+    <p>A new app is on its way. Check back soon.</p>
+  </article>`;
+
+/* Twinkling stars */
+const cv = document.querySelector(".stars"), ctx = cv.getContext("2d");
+let stars = [];
+function sizeSky() {
+  cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio;
+  stars = Array.from({ length: Math.round(innerWidth * innerHeight / 4000) }, () => ({
+    x: Math.random() * cv.width, y: Math.random() * cv.height,
+    r: (Math.random() * 1.2 + .3) * devicePixelRatio, p: Math.random() * 6.28
+  }));
+}
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function draw(t) {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  for (const s of stars) {
+    ctx.globalAlpha = still ? .7 : .35 + .5 * Math.abs(Math.sin(s.p + t / 1400));
+    ctx.fillStyle = "#fff";
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.28); ctx.fill();
+  }
+  if (!still) requestAnimationFrame(draw);
+}
+addEventListener("resize", () => { sizeSky(); if (still) draw(0); });
+sizeSky(); requestAnimationFrame(draw);
+</script>
+</body>
+</html>

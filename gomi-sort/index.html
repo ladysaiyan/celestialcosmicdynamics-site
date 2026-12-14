@@ -3,71 +3,151 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gomi Sort privacy and support</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<title>Gomi Sort: privacy and support</title>
+<meta name="description" content="Privacy policy and support for Gomi Sort, a game for learning Japanese trash sorting by Celestial Cosmic Dynamics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fffdf5,#0f2530);--ink:light-dark(#14303c,#eef6f8);--mute:light-dark(#4b6470,#b2c7cf);--band:#1b6f8e;--onband:#fffdf5;--line:light-dark(#dbe7ea,#244452);--acc:light-dark(#1b6f8e,#7cc8e0)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow-x:clip}
-header{background:var(--band);color:var(--onband)}
-.in{max-width:760px;margin:0 auto;padding:0 max(5vw,18px)}
-header .in{padding-block:44px 36px}
-h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:0 0 10px;font-weight:800}
-header p{margin:0;opacity:.92}
-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-nav a{color:var(--onband);border:2px solid #fffdf566;border-radius:999px;padding:8px 16px;text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
-nav a:focus-visible,a:focus-visible{outline:3px solid #ffd66b;outline-offset:2px}
-main .in{padding-block:24px 64px}
-h2{font-size:24px;line-height:1.2;margin:40px 0 8px;font-weight:800}
-p,li{max-width:66ch}
-a{color:var(--acc)}
-.mail{display:inline-block;font-weight:700;font-size:19px;padding:12px 18px;border:2px solid var(--line);border-radius:14px;margin:6px 0;overflow-wrap:anywhere;user-select:all}
-ul{padding-left:1.2em}li{margin:4px 0}
-.date{color:var(--mute);font-size:15px}
-footer{border-top:1px solid var(--line);color:var(--mute);font-size:15px}
-footer .in{padding-block:20px}
+:root{
+  --paper:#EDF0FA; --ink:#14216B; --muted:#4A5590; --accent:#E4572E; --line:#B9C2E6;
+  --head:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;
+  --body:'Instrument Sans','Helvetica Neue',Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#0F1438; --ink:#E8ECFF; --muted:#9BA5DB; --accent:#FF7A4D; --line:#2C3670}
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--paper)}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.6;font-size:1.05rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.5rem}
+header{padding:1.5rem 0;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.mark{font-family:var(--head);font-weight:700;font-size:1.05rem;letter-spacing:.01em}
+header a.contact{font-size:.95rem;text-decoration:none;border-bottom:2px solid var(--accent)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding:3rem 0 4rem}
+h1{font-family:var(--head);font-weight:700;font-size:clamp(2.6rem,7vw,5rem);line-height:1;letter-spacing:-.02em}
+.lede{margin-top:1.5rem;max-width:34rem;color:var(--muted);font-size:1.2rem}
+.btn{display:inline-block;margin-top:2rem;padding:.85rem 1.5rem;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:500;border-radius:999px}
+.btn:hover{background:var(--accent);color:#fff}
+.orbit{width:100%;height:auto;max-width:460px;justify-self:center}
+.orbit .ring{fill:none;stroke:var(--line);stroke-width:1.5}
+.orbit .sun{fill:#FFD21F}
+.orbit .p1{fill:#E53935}
+.orbit .p2{fill:#2EAD4B}
+.orbit .p3{fill:#E6199B}
+.orbit .p4{fill:#FF8A1F}
+.orbit .p5{fill:#2196F3}
+.orbit .p6{fill:#5B4BDB}
+.spin{transform-origin:200px 200px;animation:turn 60s linear infinite}
+.spin.b{animation-duration:90s;animation-direction:reverse}
+.spin.c{animation-duration:130s}
+@keyframes turn{to{transform:rotate(360deg)}}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+h2{font-family:var(--head);font-size:clamp(1.6rem,3.5vw,2.2rem);line-height:1.15;margin-bottom:1rem}
+.about{display:grid;grid-template-columns:1fr 1.4fr;gap:2rem}
+.about p{max-width:38rem;color:var(--muted)}
+.family{list-style:none;padding:0;display:grid;gap:0}
+.family li{display:flex;justify-content:space-between;gap:1rem;padding:1.25rem 0;border-bottom:1px solid var(--line)}
+.family strong{font-family:var(--head);font-size:1.3rem;font-weight:500}
+.family span{color:var(--muted);text-align:right}
+footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+@media (max-width:760px){
+  .hero,.about{grid-template-columns:1fr}
+  .hero{padding-top:1.5rem}
+  .family li{flex-direction:column;gap:.2rem}
+  .family span{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+#contact .mailbox{font-family:var(--head);font-size:clamp(1rem,4.4vw,1.8rem);overflow-wrap:anywhere;user-select:all}
+button.btn{border:0;font:inherit;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.ghost:hover{background:var(--accent);color:#fff;box-shadow:none}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:2.5rem;align-items:start}
+.contact-grid p{color:var(--muted)}
+.form{display:grid;gap:1rem}
+.form label{display:grid;gap:.35rem;font-weight:500}
+.form input,.form textarea{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:12px;padding:.75rem .9rem}
+.form input:focus,.form textarea:focus{border-color:var(--ink);outline:none}
+.form .btn{justify-self:start;margin-top:.25rem}
+.hp{position:absolute;left:-9999px}
+#copy{margin-top:1rem}
+@media (max-width:760px){.contact-grid{grid-template-columns:1fr}}
+
+.back{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:.4rem;padding:.6rem 1.1rem;border-radius:999px;box-shadow:inset 0 0 0 2px var(--ink);text-decoration:none;font-weight:500;font-size:.95rem}
+.back:hover{background:var(--accent);color:#fff;box-shadow:none}
+.page-hero{padding:2.5rem 0 3rem}
+.page-hero .lede{margin-top:1rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.75rem}
+.tabs a{padding:.6rem 1.1rem;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:500}
+.tabs a:hover{background:var(--accent);color:#fff}
+.doc{max-width:44rem}
+.doc h2{margin-top:2.25rem}
+.doc h3{font-family:var(--head);font-size:1.25rem;margin:1.75rem 0 .4rem}
+.doc p,.doc li{color:var(--muted)}
+.doc ul{padding-left:1.2rem;margin:.5rem 0}
+.date{font-size:.95rem}
+.mailbox{font-family:var(--head);font-size:clamp(1rem,4.4vw,1.8rem);overflow-wrap:anywhere;user-select:all;color:var(--ink)!important;margin:.5rem 0}
+button.btn{border:0;font:inherit;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.ghost:hover{background:var(--accent);color:#fff;box-shadow:none}
 </style>
 </head>
 <body>
-<header><div class="in">
-<h1>Gomi Sort</h1>
-<p>Privacy policy and support. Gomi Sort is a game for learning Japanese trash sorting, made by Celestial Cosmic Dynamics.</p>
-<nav><a href="#support">Get help</a><a href="#privacy">Privacy policy</a></nav>
-</div></header>
-<main><div class="in">
-<section id="support">
-<h2>Support</h2>
-<p>Found a mistake in a sorting rule, a bug, or have an idea for the game? Email us and we'll get back to you.</p>
-<p class="mail">support@celestialcosmicdynamics.com</p>
-<p>It helps to tell us your device, your iOS version and what you were doing when the problem happened.</p>
-</section>
-<section id="privacy">
-<h2>Privacy policy</h2>
-<p class="date">Last updated: December 14, 2026</p>
-<p>This policy explains what happens to your information when you play Gomi Sort.</p>
-<h2>What the game keeps</h2>
-<p>Your scores, chosen languages and settings are saved only on your device. Gomi Sort has no accounts, and we don't receive this information.</p>
-<h2>Ads</h2>
-<p>Gomi Sort is free and shows ads from Google AdMob between rounds. To show and measure ads, Google may collect:</p>
-<ul>
-<li>your device's advertising identifier, only if you allow tracking</li>
-<li>your approximate location, from your IP address</li>
-<li>information about the ads you see and tap</li>
-<li>crash and performance data</li>
-</ul>
-<p>On iPhone, the first time you open the game, iOS asks whether the app may track you. If you choose "Ask App Not to Track", you still see ads, but they aren't personalised. You can change this any time in Settings › Privacy &amp; Security › Tracking.</p>
-<p>On Android, you can reset or delete your advertising ID, and opt out of personalised ads, in Settings › Privacy › Ads (on some phones, Settings › Google › Ads).</p>
-<p>Google explains how it uses this data at <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.</p>
-<h2>Children</h2>
-<p>Gomi Sort is not directed at children under 13, and we don't knowingly collect personal information from them.</p>
-<h2>Contact</h2>
-<p>Questions about this policy: <b>support@celestialcosmicdynamics.com</b></p>
-<h2>Changes</h2>
-<p>If this policy changes, we'll update the date at the top of this section.</p>
-</section>
-</div></main>
-<footer><div class="in">© 2026 Celestial Cosmic Dynamics · <a href="/">celestialcosmicdynamics.com</a></div></footer>
+<div class="wrap">
+  <header>
+    <a class="mark" href="/" style="text-decoration:none">Celestial Cosmic Dynamics</a>
+    <a class="back" href="/">&larr; Back to home</a>
+  </header>
+  <main>
+    <div class="page-hero">
+      <h1>Gomi Sort</h1>
+      <p class="lede">A relaxing game for learning Japanese trash sorting, with real city rules, cute mascots and kana words. Coming soon to the App Store and Google Play.</p>
+      <div class="tabs"><a href="#support">Get help</a><a href="#privacy">Privacy policy</a></div>
+    </div>
+
+    <section id="support" class="doc">
+      <h2>Support</h2>
+      <p>Found a mistake in a sorting rule, a bug, or have an idea for the game? Send us a message from the <a href="/#contact">contact form</a>, or email us:</p>
+      <p class="mailbox">support@celestialcosmicdynamics.com</p>
+      <button class="btn ghost" type="button" id="copy">Copy address</button>
+      <p style="margin-top:1rem">It helps to tell us your phone model, its system version and what you were doing when the problem happened.</p>
+    </section>
+
+    <section id="privacy" class="doc">
+      <h2>Privacy policy</h2>
+      <p class="date">Last updated: December 14, 2026</p>
+      <p>This policy explains what happens to your information when you play Gomi Sort, made by Celestial Cosmic Dynamics.</p>
+      <h3>What the game keeps</h3>
+      <p>Your scores, chosen languages and settings are saved only on your device. Gomi Sort has no accounts, and we don't receive this information.</p>
+      <h3>Ads</h3>
+      <p>Gomi Sort is free and shows ads from Google AdMob between rounds. To show and measure ads, Google may collect:</p>
+      <ul>
+        <li>your device's advertising identifier, only if you allow it</li>
+        <li>your approximate location, from your IP address</li>
+        <li>information about the ads you see and tap</li>
+        <li>crash and performance data</li>
+      </ul>
+      <p>On iPhone, the first time you open the game, iOS asks whether the app may track you. If you choose "Ask App Not to Track", you still see ads, but they aren't personalised. You can change this any time in Settings &rsaquo; Privacy &amp; Security &rsaquo; Tracking.</p>
+      <p>On Android, you can reset or delete your advertising ID, and opt out of personalised ads, in Settings &rsaquo; Privacy &rsaquo; Ads (on some phones, Settings &rsaquo; Google &rsaquo; Ads).</p>
+      <p>Google explains how it uses this data at <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.</p>
+      <h3>Children</h3>
+      <p>Gomi Sort is not directed at children under 13, and we don't knowingly collect personal information from them.</p>
+      <h3>Contact</h3>
+      <p>Questions about this policy: support@celestialcosmicdynamics.com</p>
+      <h3>Changes</h3>
+      <p>If this policy changes, we'll update the date at the top of this section.</p>
+    </section>
+  </main>
+  <footer>
+    <span>&copy; 2026 Celestial Cosmic Dynamics &middot; <a href="/">Home</a></span>
+    <span>support@celestialcosmicdynamics.com</span>
+  </footer>
+</div>
+<script>
+{const b=document.getElementById('copy');if(b)b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('support@celestialcosmicdynamics.com');b.textContent='Copied!'}catch(e){b.textContent='Select the address above'}setTimeout(()=>b.textContent='Copy address',2500)})}
+</script>
 </body>
 </html>

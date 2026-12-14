@@ -59,13 +59,21 @@ footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line);color:var(--muted)
   .family span{text-align:left}
 }
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
+#contact .mailbox{font-family:var(--head);font-size:clamp(1rem,4.4vw,1.8rem);overflow-wrap:anywhere;user-select:all}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.actions .btn{margin-top:1.25rem}
+button.btn{border:0;font:inherit;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.ghost:hover{background:var(--accent);color:#fff;box-shadow:none}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="mark">Celestial Cosmic Dynamics</div>
-    <a class="contact" href="mailto:support@celestialcosmicdynamics.com">Get in touch</a>
+    <a class="contact" href="#contact">Get in touch</a>
   </header>
 
   <main>
@@ -73,7 +81,7 @@ footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line);color:var(--muted)
       <div>
         <h1>Ideas in orbit.</h1>
         <p class="lede">Celestial Cosmic Dynamics is an idea company. We start new ventures and keep them moving, each one on its own path around a shared center.</p>
-        <a class="btn" href="mailto:support@celestialcosmicdynamics.com">Get in touch</a>
+        <a class="btn" href="#contact">Get in touch</a>
       </div>
       <svg class="orbit" viewBox="0 0 400 400" role="img" aria-label="Colorful dots orbiting a central star">
         <circle class="ring" cx="200" cy="200" r="70"/>
@@ -98,6 +106,15 @@ footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line);color:var(--muted)
       </ul>
     </section>
 
+    <section id="contact">
+      <h2>Get in touch</h2>
+      <p class="mailbox">support@celestialcosmicdynamics.com</p>
+      <div class="actions">
+        <a class="btn" href="mailto:support@celestialcosmicdynamics.com?subject=Hello%20Celestial%20Cosmic%20Dynamics">Email us</a>
+        <button class="btn ghost" type="button" id="copy">Copy address</button>
+      </div>
+    </section>
+
   </main>
 
   <footer>
@@ -105,5 +122,8 @@ footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line);color:var(--muted)
     <a href="mailto:support@celestialcosmicdynamics.com">support@celestialcosmicdynamics.com</a>
   </footer>
 </div>
+<script>
+{const b=document.getElementById('copy');b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('support@celestialcosmicdynamics.com');b.textContent='Copied!'}catch(e){b.textContent='Select the address above'}setTimeout(()=>b.textContent='Copy address',2500)})}
+</script>
 </body>
 </html>

@@ -1,0 +1,8 @@
+# The website itself has no build. This step only copies the pages to dist/, so the
+# server code in netlify/ and its packages aren't published as web pages.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
